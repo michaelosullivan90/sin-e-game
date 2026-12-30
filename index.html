@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sin É</title>
+<meta name="description" content="Sin É: five graphs a day on what Ireland generally agrees on. You draw the line.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="scene" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4348"/><stop offset="1" stop-color="#4d9a98"/></linearGradient>
+<linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#69a04a"/><stop offset="1" stop-color="#3f7f40"/></linearGradient>
+</defs>
+<rect width="1200" height="820" fill="url(#sky)"/>
+<circle cx="850" cy="150" r="62" fill="#ffd25e"/>
+<path d="M0 330C120 250 210 170 320 210S520 350 640 290 820 150 960 220s170 110 240 90V820H0Z" fill="#2c6c70"/>
+<path d="M320 210c70 20 130 90 200 118-70-10-140-20-200-118ZM905 197c60 30 110 90 190 108-80 0-150-30-190-108Z" fill="#235a5e"/>
+<path d="M0 440C190 340 380 400 560 440S960 360 1200 420V820H0Z" fill="#2f7d63"/>
+<path d="M0 560C260 450 500 560 720 530S1040 470 1200 520V820H0Z" fill="url(#hl)"/>
+<path d="M0 700C300 610 700 720 1200 640V820H0Z" fill="#2f6b3a"/>
+<g fill="none" stroke="#dfe4d2" stroke-width="7" stroke-linecap="round" stroke-dasharray="13 9"><path d="M0 562C260 452 500 562 720 532S1040 472 1200 522"/><path d="M180 520C230 590 260 630 250 672M880 508C850 570 870 620 930 672"/></g>
+</svg>
+<header>
+<h1>Sin É</h1>
+<p>Draw the line, and that’s it. Five graphs a day on what Ireland generally agrees on.</p>
+<nav class="sets" id="nav"><a href="#home" id="tohome" hidden>Home</a><a href="#owner" id="toowner" hidden>Owner page</a><div id="sets" role="group" aria-label="Choose a day" hidden></div></nav>
+</header>
+
+<main id="home">
+<section class="card hero">
+<div><h2 id="hh">Today’s five</h2><p id="hp"></p></div>
+<svg viewBox="-24 -36 52 40" aria-hidden="true" id="big"></svg>
+<button class="main" id="play5">Play</button>
+</section>
+<section class="card" id="namer" hidden>
+<h2 id="namet">Pick a name for the boards</h2>
+<form id="fname"><label for="pname">Everyone playing can see this name and your scores. Your lines count towards the average.</label><input id="pname" maxlength="20" autocomplete="nickname" placeholder="e.g. Kettle King"><label for="pcounty">Your county, if you want to score for it</label><select id="pcounty"></select><button>Save</button></form>
+</section>
+<section class="flock shared">
+<h2>Beaten today</h2>
+<b id="pct"></b><p id="pctp"></p>
+<svg viewBox="0 0 520 100" aria-hidden="true" id="flock"></svg>
+</section>
+<section class="card" id="form7" hidden>
+<h2>Your form</h2>
+<dl class="figs" id="figs"></dl>
+<div class="week" id="week" role="img"></div>
+</section>
+<section class="card shared">
+<h2>Leaderboard</h2>
+<div class="pick" id="who" role="group" aria-label="Whose scores"></div>
+<div class="pick" id="when" role="group" aria-label="Time period"></div>
+<ol class="rows" id="rows"></ol><p class="note" id="boardnote"></p>
+<button class="quiet" id="rename" style="margin-top:10px" hidden>Change name or county</button>
+</section>
+<section class="card shared">
+<h2>Leagues</h2>
+<p>Start one for the family, the office or the group chat. Anyone with the code can join.</p>
+<div id="lgs"></div>
+<form id="fmake"><label for="lname">Create a league</label><input id="lname" maxlength="28" placeholder="League name"><button>Create</button></form>
+<form id="fjoin"><label for="lcode">Join a league</label><input id="lcode" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="5-letter code"><button>Join</button></form>
+<p class="note" id="lgnote" role="status"></p>
+</section>
+<section class="card shared">
+<h2>Suggest a question</h2>
+<p>What does everyone in Ireland secretly agree on? The best ones go into the quiz with your name on them.</p>
+<form id="fidea"><label for="idea">Your idea</label><input id="idea" maxlength="120" placeholder="How long can you leave the Christmas tree up?"><button>Send it in</button></form>
+<p class="note" id="ideanote" role="status"></p>
+<div id="mine"></div>
+</section>
+</main>
+<main id="login" hidden>
+<section class="card"><h2>Owner sign-in</h2>
+<form id="flogin"><label for="lemail">Email</label><input id="lemail" type="email" autocomplete="username" required><label for="lpass">Password</label><input id="lpass" type="password" autocomplete="current-password" required><button>Sign in</button></form>
+<p class="note" id="lerr" role="alert"></p></section>
+</main>
+<main id="own" hidden>
+<section class="card"><h2>Testing</h2>
+<p>A test run plays exactly like the real thing, but nothing is saved: no score, no streak, no leaderboard.</p>
+<div class="btnrow"><button class="main" id="testtoday">Test play today’s five</button><button class="quiet" id="clearmine">Wipe my score for today</button><button class="quiet" id="signout">Sign out</button></div>
+<p class="note" id="tello" role="status"></p></section>
+<section class="card"><h2>Suggested questions</h2>
+<p>Picked ideas get written into the next batch. To use one sooner, press Swap on a planned question below and the oldest picked idea takes its place.</p>
+<div id="ideasO"></div></section>
+<section class="card"><h2>Planned questions</h2>
+<p>Pink is the part players have to guess. You can change anything from tomorrow on.</p>
+<p id="stock" role="status" style="margin-top:8px;font-weight:600"></p>
+<button class="quiet" id="more" style="margin-top:10px" hidden>Write more days</button>
+<div id="plan" style="margin-top:12px"></div></section>
+</main>
+<main id="game" hidden>
+<p id="testbar" hidden>Test run. Nothing here is saved.</p>
+<section class="card" id="play">
+<div class="dots" id="dots" aria-hidden="true"></div>
+<h2 id="q"></h2>
+<p class="unit" id="unit"></p>
+<svg id="chart" tabindex="0" role="application" aria-label="Chart. Draw with a finger or mouse, or use the left and right arrow keys to move between points and up and down to set the value."></svg>
+<div id="result" aria-live="polite"></div>
+<div class="act"><button class="quiet" id="undo">Undo</button><button class="quiet" id="clear">Rub it out</button><button class="main" id="go">Lock it in</button></div>
+</section>
+<section class="card" id="wait" hidden><h2 id="waith"></h2><p id="waitp" style="margin-top:6px"></p></section>
+<section class="card end" id="end" hidden>
+<h2 id="endh"></h2><p class="big" id="total"></p><p id="best"></p><p id="endbeat" style="font-weight:800;margin-top:6px"></p><ol id="list"></ol>
+<div class="act"><button class="quiet" id="board">Leaderboard</button><button class="quiet" id="copy">Copy result</button><button class="main" id="next">Play the next set</button></div>
+</section>
+</main>
+
+<footer>
+<h2>How the scoring works</h2>
+<p>Each graph is worth 100. The closer your line stays to the consensus, the whole way across, the more you keep. Every 4 points you are off on average costs you 10 marks.</p>
+<h2>Drawing tips</h2>
+<p>Drag from the dot to draw. Lift off whenever you like and carry on from the end. To fix a bit, drag the line itself up or down and it bends.</p>
+<h2>Who decides the consensus?</h2>
+<p>The lines are a best guess at what most people in Ireland would say, written for this game. They are not survey results.<span class="shared"> Once three other people have played, blue dots show what players really drew.</span> If you think one is wrong, that is an argument for the kitchen table.</p>
+<h2>New questions</h2>
+<p>There’s a fresh five every day, and each one is checked against every question already used.<span class="shared"> Got a good one yourself? Send it in from Home, and the best ones make the quiz.</span></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="backend.js"></script>
+<script src="writer.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
